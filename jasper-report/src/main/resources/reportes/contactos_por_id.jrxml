@@ -1,0 +1,52 @@
+<jasperReport name="Reporte de Contactos" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="NoPages" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4a9af4fa-e6d0-4d0c-b4d3-65916024ae3c">
+	<parameter name="PARAMETRO_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA["1"]]></defaultValueExpression>
+	</parameter>
+	<query language="sql"><![CDATA[SELECT con_nombres as name
+, con_telefono as telefono, con_email as email FROM contacto WHERE con_id = $P{PARAMETRO_ID};]]></query>
+	<field name="name" class="java.lang.String"/>
+	<field name="telefono" class="java.lang.String"/>
+	<field name="email" class="java.lang.String"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="a261beb9-1e78-4ca1-8ce2-ca21dbe8f3df" x="206" y="0" width="384" height="79" forecolor="#009999" fontName="Arial" fontSize="20" pdfFontName="Helvetica-Bold" pdfEmbedded="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[REPORTE "AGENDA DE CONTACTOS"]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch">
+		<element kind="staticText" uuid="a39ae1fc-82bd-4b3c-9da1-ea91b392eb1a" x="590" y="0" width="172" height="35" fontSize="16" italic="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Reporte by Cesardl]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="34136e8e-e563-45d8-b033-91db14fcd783" x="92" y="19" width="126" height="20" forecolor="#990000" fontSize="14" bold="true" hTextAlign="Center">
+			<text><![CDATA[Nombre]]></text>
+		</element>
+		<element kind="staticText" uuid="c31112b3-b709-48a1-a1cd-87048d2d41cf" x="348" y="19" width="159" height="20" forecolor="#990000" fontSize="14" bold="true" hTextAlign="Center">
+			<text><![CDATA[Telefono]]></text>
+		</element>
+		<element kind="staticText" uuid="51cca89d-4d29-4164-a032-c088dde7b246" x="590" y="19" width="141" height="20" forecolor="#990000" fontSize="14" bold="true" hTextAlign="Center">
+			<text><![CDATA[E-mail]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="75" splitType="Stretch">
+			<element kind="textField" uuid="3a82e76f-0466-4f07-bc05-b57831d97450" x="24" y="25" width="314" height="31" fontSize="20">
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="112b550f-81f8-476d-a428-8ccd0b51794c" x="348" y="25" width="172" height="31" fontSize="20" hTextAlign="Center">
+				<expression><![CDATA[$F{telefono}]]></expression>
+			</element>
+			<element kind="textField" uuid="eafa00e0-8cbe-446a-9f61-b3a6c35ec419" x="541" y="25" width="237" height="31" fontSize="20" hTextAlign="Center">
+				<expression><![CDATA[$F{email}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="54" splitType="Stretch">
+		<element kind="textField" uuid="3ab03ecb-f172-4c88-9ab8-46a08582d817" x="561" y="22" width="134" height="20" fontSize="14" hTextAlign="Right">
+			<expression><![CDATA["Pagina "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="24480cca-2e01-4b07-9345-ba61a00212d0" x="695" y="22" width="67" height="20" fontSize="14" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>
