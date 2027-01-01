@@ -17,6 +17,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,7 +43,7 @@ public class Programa extends JFrame {
         super("Muestra Simple de Impresión en JAVA...");
 
         info = new JLabel("ESCRIBA ALGO EN EL CAMPO Y HAGA CLIC EN IMPRIMIR...");
-        cadena = new String();
+        cadena = "";
         campo = new JTextField(30);
         imprimir = new JButton("IMPRIMIR");
 
@@ -80,7 +81,7 @@ public class Programa extends JFrame {
             public void actionPerformed(ActionEvent evt) {
                 cadena = "";
                 cadena = String.valueOf(campo.getText());
-                if (!cadena.equals("")) {
+                if (!cadena.isEmpty()) {
                     imp = new Impresora();
                     imp.imprimir(cadena);
                 } else {
@@ -93,12 +94,10 @@ public class Programa extends JFrame {
         });
 
 
-
     }//FIN DEL CONSTRUCTOR
 
     public static void main(String[] jm) {
         Programa p = new Programa();
-        p.show();
 
         p.addWindowListener(new WindowAdapter() {
 
@@ -107,5 +106,8 @@ public class Programa extends JFrame {
                 System.exit(0);
             }
         });
+
+        // p.show();
+        p.setVisible(true);
     }//FIN DEL MAIN
 }

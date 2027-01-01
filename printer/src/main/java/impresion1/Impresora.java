@@ -8,7 +8,9 @@ package impresion1;
  *	El siguiente programa es un ejemplo bastante sencillo de 		*
  *	impresión con JAVA. 											*
  ********************************************************************/
+
 import java.awt.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,7 +23,7 @@ import org.slf4j.LoggerFactory;
 class Impresora {
 
     static final Logger log = LoggerFactory.getLogger(Impresora.class);
-    
+
     Font fuente = new Font("Dialog", Font.PLAIN, 10);
     PrintJob pj;
     Graphics pagina;
@@ -42,16 +44,21 @@ class Impresora {
     public void imprimir(String Cadena) {
         //LO COLOCO EN UN try/catch PORQUE PUEDEN CANCELAR LA IMPRESION
         try {
-            pagina = pj.getGraphics();
-            pagina.setFont(fuente);
-            pagina.setColor(Color.black);
+            log.info("Print job received: {}", pj);
+            if (pj == null) {
+                log.warn("LA IMPRESION HA SIDO CANCELADA...");
+            } else {
+                pagina = pj.getGraphics();
+                pagina.setFont(fuente);
+                pagina.setColor(Color.black);
 
-            pagina.drawString(Cadena, 60, 60);
+                pagina.drawString(Cadena, 60, 60);
 
-            pagina.dispose();
-            pj.end();
+                pagina.dispose();
+                pj.end();
+            }
         } catch (Exception e) {
-            log.error("LA IMPRESION HA SIDO CANCELADA...", e);
+            log.error(e.getMessage(), e);
         }
     }//FIN DEL PROCEDIMIENTO imprimir(String...)
 }//FIN DE LA CLASE Impresora
