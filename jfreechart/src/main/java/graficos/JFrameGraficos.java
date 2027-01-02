@@ -14,11 +14,15 @@ import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 
 /**
+ * Main class.
  *
  * @author lns
  */
 public class JFrameGraficos extends javax.swing.JFrame {
 
+    /**
+     * Buffer to be displayed.
+     */
     private BufferedImage grafica = null;
 
     /**
@@ -28,6 +32,11 @@ public class JFrameGraficos extends javax.swing.JFrame {
         initComponents();
     }
 
+    /**
+     * Create chart stub.
+     *
+     * @return image buffer
+     */
     public BufferedImage creaImagen() {
         XYSeries series = new XYSeries("Tipo de Cambio mes de Octubre");
         series.add(31, 500);
@@ -104,12 +113,12 @@ public class JFrameGraficos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
+     * Entrypoint.
+     *
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            new JFrameGraficos().setVisible(true);
-        });
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(() -> new JFrameGraficos().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
